@@ -15,6 +15,16 @@ A Python pipeline for mapping hydrothermal alteration zones (iron oxide, clay, p
 * **GIS-Ready Output:** Automatically vectorizes detected anomalies and exports them directly into shapefiles (`.shp`).
 
 ---
+## 📋 Data Preprocessing Requirements
+
+Before running the pipeline, ASTER raw bands must be preprocessed and grouped into separate spatial stacks using remote sensing software (e.g., **ENVI** or **ArcMap**):
+
+1. **Atmospheric Correction:** Apply appropriate atmospheric correction (such as FLAASH or QUAC in ENVI) to convert radiance to surface reflectance (essential for SWIR and VNIR indices).
+2. **Layer Stacking:** Export the preprocessed bands as separate multi-band raster stacks (`.tif` format):
+   * **VNIR Stack (3 Bands):** Must contain Band 1, Band 2, and Band 3 (in order).
+   * **SWIR Stack (6 Bands):** Must contain Band 4, Band 5, Band 6, Band 7, Band 8, and Band 9 (in order).
+   * **TIR Stack (5 Bands):** Must contain Band 10, Band 11, Band 12, Band 13, and Band 14 (in order).
+
 
 ## 🛠️ Band Ratios & Methodology
 
@@ -45,10 +55,11 @@ Pixels where **NDVI > 0.2** are automatically masked out of the SWIR mineral cal
    git clone [https://github.com/kianksh/aster-alteration-mapping.git](https://github.com/kianksh/aster-alteration-mapping.git)
    cd aster-alteration-mapping
 Install the dependencies:Make sure you have GIS-friendly libraries configured. Install them via requirements.txt:Bashpip install -r requirements.txt
-🚀 UsagePlace your cropped/aligned ASTER stacks (VNIR, SWIR, and optional TIR) and your study area boundary shapefile inside the data/ folder.Open alteration_mapping.py and adjust the paths in the CONFIG dictionary if necessary:PythonCONFIG = {
+
+🚀 UsagePlace your cropped/aligned ASTER stacks (VNIR, SWIR, and TIR) and your study area boundary shapefile inside the data/ folder.Open alteration_mapping.py and adjust the paths in the CONFIG dictionary if necessary:PythonCONFIG = {
     "vnir_path": "data/vnir.tif",
     "swir_path": "data/swir.tif",
-    "tir_path": "data/thermal_corrected.tif",  # Optional
+    "tir_path": "data/thermal_corrected.tif",
     "boundary_shp": "data/boundary.shp",
     "output_folder": "results",
 }
