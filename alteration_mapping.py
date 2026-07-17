@@ -142,7 +142,7 @@ def process_alteration(name, data, meta, transform, output_folder, veg_mask=None
         print(f"--- INFO: No significant {name} anomalies found above threshold ({threshold:.4f}).")
 
 
-def run_pipeline(vnir_path, swir_path, boundary_shp, output_folder, tir_path):
+def run_pipeline(vnir_path, swir_path, tir_path,boundary_shp, output_folder):
     """
     Run the full VNIR -> SWIR -> TIR alteration mapping pipeline.
     """
@@ -196,7 +196,7 @@ if __name__ == "__main__":
     run_pipeline(
         vnir_path=CONFIG["vnir_path"],
         swir_path=CONFIG["swir_path"],
-        boundary_shp=CONFIG["boundary_shp"],
-        output_folder=CONFIG["output_folder"],
         tir_path=CONFIG["tir_path"],
+        boundary_shp=CONFIG["boundary_shp"],
+        output_folder=CONFIG["output_folder"]
     )
